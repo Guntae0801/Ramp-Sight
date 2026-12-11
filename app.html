@@ -216,7 +216,7 @@ body.solo .app{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-
 .a-mx th:first-child{text-align:left;}
 .a-mx td{padding:4px;text-align:right;font-family:"IBM Plex Sans KR",sans-serif;border-top:1px solid var(--line-soft);}
 .a-mx td:first-child{text-align:left;font-family:"IBM Plex Sans KR",sans-serif;color:var(--ink-dim);}
-.a-mx td.z{color:var(--line);}
+.a-mx td.z{color:var(--ink-mute);}
 .a-mx tr[data-mxt]{cursor:pointer;}
 .a-mx tr[data-mxt]:hover td{background:var(--surface);}
 .a-mx tr.on td{background:var(--amber-wash);color:var(--ink);}
@@ -1101,7 +1101,7 @@ p{text-wrap:pretty}
       var n=S.units.length;
       ST_ORDER.forEach(function(s){R['n-'+s].innerHTML=c[s]+'<small>대</small>';R['b-'+s].style.width=(c[s]/n*100).toFixed(1)+'%';});
       R.mx.innerHTML='<tr><th>장비</th><th style="color:#5CC095">조업</th><th style="color:#F2B85A">가는 중</th><th style="color:#B9A2E6">복귀</th><th>주차</th><th>계</th></tr>'+
-        TY_ORDER.map(function(t){var r=mx[t],tot=r.work+r.move+r.ret+r.idle;return '<tr data-mxt="'+t+'" tabindex="0" role="button" aria-pressed="'+(A.tyF===t)+'"'+(A.tyF===t?' class="on"':'')+'><td><span class="mxi">'+icoSvg(t,'idle','ico')+'</span>'+TY[t].k+'</td>'+ST_ORDER.map(function(s){return '<td'+(r[s]?'':' class="z"')+'>'+(r[s]||'·')+'</td>';}).join('')+'<td>'+tot+'</td></tr>';}).join('');
+        TY_ORDER.map(function(t){var r=mx[t],tot=r.work+r.move+r.ret+r.idle;return '<tr data-mxt="'+t+'" tabindex="0" role="button" aria-pressed="'+(A.tyF===t)+'"'+(A.tyF===t?' class="on"':'')+'><td><span class="mxi">'+icoSvg(t,'idle','ico')+'</span>'+TY[t].k+'</td>'+ST_ORDER.map(function(s){return '<td'+(r[s]?'':' class="z"')+'>'+r[s]+'</td>';}).join('')+'<td>'+tot+'</td></tr>';}).join('');
       var ids=S.units.map(function(u){return u.no;}),vis=0;
       ids.sort(function(a,b){var da=U[a],db=U[b];return (ST_ORDER.indexOf(da.st)-ST_ORDER.indexOf(db.st))||(a<b?-1:1);});
       var o=ids.join();if(o!==order){order=o;ids.forEach(function(id){R.list.appendChild(rows[id].el);});}
